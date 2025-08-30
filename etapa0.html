@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Relatório de Ocorrência</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f9fa;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: #fff;
+      padding: 25px 35px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    /* Estilo das Abas */
+    .tabs {
+      display: flex;
+      border-bottom: 2px solid #ddd;
+      margin-bottom: 20px;
+    }
+
+    .tab {
+      flex: 1;
+      text-align: center;
+      padding: 12px;
+      cursor: pointer;
+      font-weight: bold;
+      color: #555;
+      border-radius: 8px 8px 0 0;
+      transition: background 0.3s;
+    }
+
+    .tab.active {
+      background: #004AAD;
+      color: #fff;
+    }
+
+    /* Conteúdo */
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+      animation: fadeIn 0.4s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      color: #004AAD;
+      margin: 20px 0;
+      border-left: 6px solid #004AAD;
+      padding-left: 10px;
+    }
+
+    .campo {
+      margin-bottom: 20px;
+    }
+
+    .campo label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #333;
+    }
+
+    .campo .descricao {
+      font-size: 0.9em;
+      color: #666;
+      margin-bottom: 8px;
+    }
+
+    .campo input, 
+    .campo textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 1em;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 60px;
+    }
+
+    button {
+      background: #004AAD;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #003580;
+    }
+
+    .rodape {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 0.85em;
+      color: #777;
+      border-top: 1px solid #ddd;
+      padding-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="relatorio">
+    <!-- Abas -->
+    <div class="tabs">
+      <div class="tab active" onclick="showTab('etapa1')">Etapa 1 — Dados do Fato</div>
+      <div class="tab" onclick="showTab('etapa2')">Etapa 2 — Detalhes do ROP</div>
+      <div class="tab" onclick="showTab('etapa3')">Etapa 3 — Revisão e Finalização</div>
+    </div>
+
+    <!-- Conteúdo Etapa 1 -->
+    <div id="etapa1" class="tab-content active">
+      <h2>Etapa 1 — Dados do Fato</h2>
+
+      <div class="campo">
+        <label for="tipo">Tipo do ROP</label>
+        <p class="descricao">Classificação da ocorrência policial</p>
+        <input type="text" id="tipo" placeholder="Ex: Furto, Roubo, Tráfico...">
+      </div>
+
+      <div class="campo">
+        <label for="evento">Evento/Operação</label>
+        <p class="descricao">Descrição do tipo de evento registrado</p>
+        <input type="text" id="evento" placeholder="Ex: Patrulhamento, Denúncia, Blitz...">
+      </div>
+
+      <div class="campo">
+        <label for="atendimento">Número de Atendimento</label>
+        <p class="descricao">Identificação única do chamado</p>
+        <input type="text" id="atendimento" placeholder="Ex: 2025-000123">
+      </div>
+
+      <div class="campo">
+        <label for="local">Local Detalhado</label>
+        <p class="descricao">Cidade, bairro, logradouro, nº, referência</p>
+        <textarea id="local" placeholder="Ex: Rua das Flores, 120 - Centro, próximo à praça..."></textarea>
+      </div>
+
+      <div class="campo">
+        <label for="datahora">Data e Hora</label>
+        <p class="descricao">Validação: não pode ser futuro</p>
+        <input type="datetime-local" id="datahora">
+      </div>
+
+      <div class="campo">
+        <label for="elementos">Elementos Presentes</label>
+        <p class="descricao">Envolvidos, armas, munições, drogas, dinheiro, objetos, veículos</p>
+        <textarea id="elementos" placeholder="Descreva os elementos envolvidos..."></textarea>
+      </div>
+    </div>
+
+    <!-- Conteúdo Etapa 2 -->
+    <div id="etapa2" class="tab-content">
+      <h2>Etapa 2 — Detalhes do ROP</h2>
+
+      <div class="campo">
+        <label for="envolvidos">Envolvidos (CRUD Completo)</label>
+        <p class="descricao">Autor, vítima, testemunha, abordado, etc. com CPF, RG, endereço, características físicas</p>
+        <textarea id="envolvidos" placeholder="Ex: Nome, RG, CPF, endereço..."></textarea>
+      </div>
+
+      <div class="campo">
+        <label for="armas">Armas de Fogo</label>
+        <p class="descricao">Tipo, calibre, número de série</p>
+        <textarea id="armas" placeholder="Ex: Pistola 9mm, série 12345..."></textarea>
+      </div>
+
+      <div class="campo">
+        <label for="municoes">Munições</label>
+        <p class="descricao">Tipo, quantidade, informações da apreensão</p>
+        <textarea id="municoes" placeholder="Ex: 15 munições calibre 9mm..."></textarea>
+      </div>
+
+      <div class="campo">
+        <label for="drogas">Drogas</label>
+        <p class="descricao">Tipo, quantidade, embalagem, apresentação</p>
+        <textarea id="drogas" placeholder="Ex: 20g de maconha em saco plástico..."></textarea>
+      </div>
+
+      <div class="campo">
+        <label for="dinheiro">Dinheiro</label>
+        <p class="descricao">Valor total e observações</p>
+        <input type="text" id="dinheiro" placeholder="Ex: R$ 500,00 em notas diversas">
+      </div>
+
+      <div class="campo">
+        <label for="objetos">Objetos e Veículos</label>
+        <p class="descricao">Descrição, marca/modelo, situação, placa, chassi, cor</p>
+        <textarea id="objetos" placeholder="Ex: Veículo Honda Civic, placa XXX-1234..."></textarea>
+      </div>
+
+      <div class="campo">
+        <label for="policiais">Policiais Envolvidos</label>
+        <p class="descricao">Matrícula, nome, função</p>
+        <textarea id="policiais" placeholder="Ex: Sgt. João, matrícula 12345, função..."></textarea>
+      </div>
+
+      <div class="campo">
+        <label for="historico">Histórico/Narrativa Técnica</label>
+        <p class="descricao">Relato detalhado da ocorrência</p>
+        <textarea id="historico" placeholder="Descreva os fatos de forma detalhada..."></textarea>
+      </div>
+    </div>
+
+    <!-- Conteúdo Etapa 3 -->
+    <div id="etapa3" class="tab-content">
+      <h2>Etapa 3 — Revisão e Finalização</h2>
+
+      <div class="campo">
+        <label for="resumo">Resumo Preenchido</label>
+        <p class="descricao">Visualização de todos os dados inseridos</p>
+        <textarea id="resumo" placeholder="Resumo automático das informações..."></textarea>
+      </div>
+
+      <div class="campo">
+        <label for="destinatario">Destinatário Final</label>
+        <p class="descricao">Delegacia/batalhão responsável</p>
+        <input type="text" id="destinatario" placeholder="Ex: 5ª Delegacia de Polícia - Centro">
+      </div>
+
+      <div class="campo">
+        <label for="termos">Confirmação de Termos</label>
+        <p class="descricao">Aceite das condições e responsabilidades</p>
+        <input type="checkbox" id="termos"> Confirmo que as informações são verdadeiras.
+      </div>
+
+      <div class="campo">
+        <label for="protocolo">Geração de Protocolo/ID</label>
+        <p class="descricao">Número único para acompanhamento</p>
+        <input type="text" id="protocolo" placeholder="Ex: ROP-2025-000789">
+      </div>
+
+      <div class="campo">
+        <label for="trava">Trava de Edição</label>
+        <p class="descricao">Versionamento do documento</p>
+        <input type="text" id="trava" placeholder="Ex: Bloqueio após validação">
+      </div>
+
+      <div class="campo">
+        <label for="pdf">PDF Oficial do ROP</label>
+        <p class="descricao">Geração do documento oficial</p>
+        <button onclick="gerarPDF()">Gerar PDF</button>
+      </div>
+    </div>
+
+    <!-- Rodapé -->
+    <div class="rodape">
+      <p>Relatório de Ocorrência Policial — Sistema Integrado</p>
+    </div>
+  </div>
+
+  <script>
+    function showTab(tabId) {
+      document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".tab").forEach(el => el.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      event.target.classList.add("active");
+    }
+
+    function gerarPDF() {
+      const elemento = document.getElementById("relatorio");
+      const options = {
+        margin: 10,
+        filename: 'ROP-Relatorio.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      };
+      html2pdf().set(options).from(elemento).save();
+    }
+  </script>
+</body>
+</html>

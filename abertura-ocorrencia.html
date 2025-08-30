@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Abertura de Ocorrência</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    .option-card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      border: 2px solid transparent;
+      transition: 0.3s;
+    }
+    .option-card:hover { border-color:#1e40af; }
+    .option-card label { font-size:0.9rem; font-weight:500; color:#1e293b; display:block; margin-top:0.6rem; }
+    .option-card input, .option-card select, .option-card textarea {
+      width: 100%; padding:0.6rem; margin-top:0.3rem;
+      border:1px solid #cbd5e1; border-radius:8px; font-size:0.9rem;
+    }
+    .option-card button {
+      margin-top:1rem; padding:0.6rem; width:100%;
+      background:#1e40af; color:white; border:none; border-radius:8px;
+      cursor:pointer; font-weight:500;
+    }
+    .option-card button:hover { background:#1e3a8a; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-content">
+      <div class="logo">📝</div>
+      <div class="header-text">
+        <h1>Abertura de Ocorrência</h1>
+        <p>Registrar denúncia ou relato inicial</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="options-grid">
+      <div class="option-card">
+        <h3>Formulário de Ocorrência</h3>
+        <label>Tipo da Ocorrência:</label>
+        <select>
+          <option value="">Selecione</option>
+          <option>Furto</option>
+          <option>Desaparecimento</option>
+          <option>Perturbação</option>
+          <option>Outro</option>
+        </select>
+
+        <label>Local do Fato:</label>
+        <input type="text" placeholder="Cidade, bairro, endereço">
+
+        <label>Data e Hora:</label>
+        <input type="datetime-local">
+
+        <label>Descrição Detalhada:</label>
+        <textarea rows="4" placeholder="Digite os detalhes do ocorrido..."></textarea>
+
+        <label>Upload de Arquivos:</label>
+        <input type="file">
+
+        <button>Registrar Ocorrência</button>
+      </div>
+    </div>
+    <a href="portal-cidado.html" class="btn btn-secondary" style="margin-top:2rem;display:inline-block;">⬅ Voltar ao Portal</a>
+  </main>
+</body>
+</html>

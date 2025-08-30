@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multi Abas - Index e Login</title>
+<style>
+  body { margin:0; font-family: Arial, sans-serif; background:#f1f5f9; }
+  header { display:flex; gap:0.5rem; padding:0.8rem; background:#fff; border-bottom:1px solid #ccc; }
+  .tab, .subtab { 
+    padding:0.6rem 1rem; border:none; border-radius:6px; 
+    background:#e2e8f0; cursor:pointer; font-weight:600;
+  }
+  .tab.active, .subtab.active { background:#2563eb; color:white; }
+  .subtabs { display:none; gap:0.5rem; padding:0.5rem 0.8rem; background:#f9fafb; border-bottom:1px solid #ccc; }
+  iframe { width:100%; height:80vh; border:0; background:white; }
+</style>
+</head>
+<body>
+
+<!-- Abas principais -->
+<header>
+  <button class="tab active" data-src="index.html">Index</button>
+  <button class="tab" id="loginTab">Login</button>
+</header>
+
+<!-- Sub-abas só aparecem quando "Login" está ativo -->
+<div class="subtabs" id="loginSubtabs">
+  <button class="subtab" data-src="portal-cidado.html">Portal do Cidadão</button>
+  <button class="subtab" data-src="sistema-corporativo.html">Sistema Corporativo</button>
+</div>
+
+<!-- Área de exibição -->
+<iframe id="viewer" src="index.html"></iframe>
+
+<script>
+const tabs = document.querySelectorAll(".tab");
+const subtabs = document.querySelectorAll(".subtab");
+const loginSubtabs = document.getElementById("loginSubtabs");
+const viewer = document.getElementById("viewer");
+
+// Função para ativar abas principais
+tabs.forEach(tab => {
+  tab.addEventListener("click", () => {
+    tabs.forEach(t => t.classList.remove("active"));
+    tab.classList.add("active");
+    if(tab.id === "loginTab"){
+      loginSubtabs.style.display = "flex";
+      viewer.src = "login.html"; // opcional: tela de login inicial
+    } else {
+      loginSubtabs.style.display = "none";
+      viewer.src = tab.dataset.src;
+    }
+  });
+});
+
+// Função para ativar sub-abas (quando Login está ativo)
+subtabs.forEach(st => {
+  st.addEventListener("click", () => {
+    subtabs.forEach(s => s.classList.remove("active"));
+    st.classList.add("active");
+    viewer.src = st.dataset.src;
+  });
+});
+</script>
+
+</body>
+</html>
